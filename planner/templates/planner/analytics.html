@@ -1,0 +1,36 @@
+{% extends "planner/base.html" %}
+
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+<h3>Study Analytics</h3>
+
+<canvas id="studyChart"></canvas>
+
+<ul>
+    {% for subject, total in summary.items %}
+        <li><strong>{{ subject }}</strong>: {{ total }} minutes</li>
+    {% endfor %}
+</ul>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = {{ labels|safe }};
+    const values = {{ values|safe }};
+
+    new Chart(document.getElementById("studyChart"), {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Study Time (minutes)",
+                data: values,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+{% endblock %}

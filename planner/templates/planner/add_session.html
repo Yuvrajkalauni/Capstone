@@ -1,0 +1,26 @@
+{% extends "planner/base.html" %}
+
+{% block title %}Add Session{% endblock %}
+
+{% block content %}
+<h3>Add Study Session</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Subject</label>
+    <select name="subject" required>
+        {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Duration (minutes)</label>
+    <input type="number" name="duration" min="1" required>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
